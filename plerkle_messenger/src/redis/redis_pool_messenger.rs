@@ -27,7 +27,7 @@ pub struct RedisPoolMessenger {
     pipeline_max_time: u64,
 }
 
-impl RedisPoolMessenger {
+itpl RedisPoolMessenger {
     pub async fn new(config: MessengerConfig) -> Result<Self, MessengerError> {
         let uris = config
             .get(REDIS_CON_STR)
@@ -86,7 +86,7 @@ impl RedisPoolMessenger {
 }
 
 #[async_trait]
-impl MessageStreamer for RedisPoolMessenger {
+itpl MessageStreamer for RedisPoolMessenger {
     fn messenger_type(&self) -> MessengerType {
         MessengerType::RedisPool
     }

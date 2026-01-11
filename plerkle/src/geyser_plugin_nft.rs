@@ -24,7 +24,7 @@ use agave_geyser_plugin_interface::geyser_plugin_interface::{
     GeyserPlugin, GeyserPluginError, ReplicaAccountInfoVersions, ReplicaBlockInfoVersions,
     ReplicaTransactionInfoVersions, Result, SlotStatus,
 };
-use solana_sdk::{message::AccountKeys, pubkey::Pubkey, signature::Signature};
+use trezoa_sdk::{message::AccountKeys, pubkey::Pubkey, signature::Signature};
 use std::{
     collections::BTreeSet,
     fmt::{Debug, Formatter},
@@ -52,7 +52,7 @@ pub struct SlotStore {
     parents: BTreeSet<u64>,
 }
 const SLOT_EXPIRY: u64 = 600 * 2;
-impl SlotStore {
+itpl SlotStore {
     pub fn new() -> Self {
         SlotStore {
             parents: BTreeSet::new(),
@@ -85,7 +85,7 @@ impl SlotStore {
         self.parents.remove(&slot);
     }
 
-    pub fn remove_range(&mut self, range: impl RangeBounds<u64>) {
+    pub fn remove_range(&mut self, range: itpl RangeBounds<u64>) {
         self.parents.retain(|slot| range.contains(slot));
     }
 }
@@ -109,17 +109,17 @@ trait PlerklePrivateMethods {
     fn get_plerkle_block_info<'b>(
         &self,
         blockinfo: ReplicaBlockInfoVersions<'b>,
-    ) -> plerkle_serialization::solana_geyser_plugin_interface_shims::ReplicaBlockInfoV2<'b>;
+    ) -> plerkle_serialization::trezoa_geyser_plugin_interface_shims::ReplicaBlockInfoV2<'b>;
 }
 
-impl<'a> PlerklePrivateMethods for Plerkle<'a> {
+itpl<'a> PlerklePrivateMethods for Plerkle<'a> {
     fn get_plerkle_block_info<'b>(
         &self,
         blockinfo: ReplicaBlockInfoVersions<'b>,
-    ) -> plerkle_serialization::solana_geyser_plugin_interface_shims::ReplicaBlockInfoV2<'b> {
+    ) -> plerkle_serialization::trezoa_geyser_plugin_interface_shims::ReplicaBlockInfoV2<'b> {
         match blockinfo {
             ReplicaBlockInfoVersions::V0_0_1(block_info) => {
-                plerkle_serialization::solana_geyser_plugin_interface_shims::ReplicaBlockInfoV2 {
+                plerkle_serialization::trezoa_geyser_plugin_interface_shims::ReplicaBlockInfoV2 {
                     parent_slot: 0,
                     parent_blockhash: "",
                     slot: block_info.slot,
@@ -130,7 +130,7 @@ impl<'a> PlerklePrivateMethods for Plerkle<'a> {
                 }
             }
             ReplicaBlockInfoVersions::V0_0_2(block_info) => {
-                plerkle_serialization::solana_geyser_plugin_interface_shims::ReplicaBlockInfoV2 {
+                plerkle_serialization::trezoa_geyser_plugin_interface_shims::ReplicaBlockInfoV2 {
                     parent_slot: 0,
                     parent_blockhash: "",
                     slot: block_info.slot,
@@ -141,7 +141,7 @@ impl<'a> PlerklePrivateMethods for Plerkle<'a> {
                 }
             }
             ReplicaBlockInfoVersions::V0_0_3(block_info) => {
-                plerkle_serialization::solana_geyser_plugin_interface_shims::ReplicaBlockInfoV2 {
+                plerkle_serialization::trezoa_geyser_plugin_interface_shims::ReplicaBlockInfoV2 {
                     parent_slot: 0,
                     parent_blockhash: "",
                     slot: block_info.slot,
@@ -152,7 +152,7 @@ impl<'a> PlerklePrivateMethods for Plerkle<'a> {
                 }
             }
             ReplicaBlockInfoVersions::V0_0_4(block_info) => {
-                plerkle_serialization::solana_geyser_plugin_interface_shims::ReplicaBlockInfoV2 {
+                plerkle_serialization::trezoa_geyser_plugin_interface_shims::ReplicaBlockInfoV2 {
                     parent_slot: 0,
                     parent_blockhash: "",
                     slot: block_info.slot,
@@ -173,7 +173,7 @@ pub enum ConfirmationLevel {
     Confirmed,
 }
 
-impl Into<SlotStatus> for ConfirmationLevel {
+itpl Into<SlotStatus> for ConfirmationLevel {
     fn into(self) -> SlotStatus {
         match self {
             ConfirmationLevel::Processed => SlotStatus::Processed,
@@ -197,7 +197,7 @@ pub struct PluginConfig {
 
 const NUM_WORKERS: usize = 5;
 
-impl<'a> Plerkle<'a> {
+itpl<'a> Plerkle<'a> {
     pub fn new() -> Self {
         init_logger();
         Plerkle {
@@ -344,19 +344,19 @@ impl<'a> Plerkle<'a> {
     }
 }
 
-impl<'a> Debug for Plerkle<'a> {
+itpl<'a> Debug for Plerkle<'a> {
     fn fmt(&self, _f: &mut Formatter<'_>) -> std::fmt::Result {
         Ok(())
     }
 }
 
-impl GeyserPlugin for Plerkle<'static> {
+itpl GeyserPlugin for Plerkle<'static> {
     fn name(&self) -> &'static str {
         "Plerkle"
     }
 
     fn on_load(&mut self, config_file: &str, is_reload: bool) -> Result<()> {
-        solana_logger::setup_with_default("info");
+        trezoa_logger::setup_with_default("info");
 
         // Read in config file.
         info!(
@@ -514,10 +514,10 @@ impl GeyserPlugin for Plerkle<'static> {
         if !self.handle_startup && is_startup {
             return Ok(());
         }
-        let rep: plerkle_serialization::solana_geyser_plugin_interface_shims::ReplicaAccountInfoV2;
+        let rep: plerkle_serialization::trezoa_geyser_plugin_interface_shims::ReplicaAccountInfoV2;
         let account = match account {
             ReplicaAccountInfoVersions::V0_0_3(ai) => {
-                rep = plerkle_serialization::solana_geyser_plugin_interface_shims::ReplicaAccountInfoV2 {
+                rep = plerkle_serialization::trezoa_geyser_plugin_interface_shims::ReplicaAccountInfoV2 {
                     pubkey: ai.pubkey,
                     lamports: ai.lamports,
                     owner: ai.owner,
@@ -530,7 +530,7 @@ impl GeyserPlugin for Plerkle<'static> {
                 &rep
             }
             ReplicaAccountInfoVersions::V0_0_2(ai) => {
-                rep = plerkle_serialization::solana_geyser_plugin_interface_shims::ReplicaAccountInfoV2 {
+                rep = plerkle_serialization::trezoa_geyser_plugin_interface_shims::ReplicaAccountInfoV2 {
                     pubkey: ai.pubkey,
                     lamports: ai.lamports,
                     owner: ai.owner,
@@ -543,7 +543,7 @@ impl GeyserPlugin for Plerkle<'static> {
                 &rep
             }
             ReplicaAccountInfoVersions::V0_0_1(ai) => {
-                rep = plerkle_serialization::solana_geyser_plugin_interface_shims::ReplicaAccountInfoV2 {
+                rep = plerkle_serialization::trezoa_geyser_plugin_interface_shims::ReplicaAccountInfoV2 {
                     pubkey: ai.pubkey,
                     lamports: ai.lamports,
                     owner: ai.owner,
@@ -693,10 +693,10 @@ impl GeyserPlugin for Plerkle<'static> {
         slot: u64,
     ) -> agave_geyser_plugin_interface::geyser_plugin_interface::Result<()> {
         let seen = Instant::now();
-        let rep: plerkle_serialization::solana_geyser_plugin_interface_shims::ReplicaTransactionInfoV2;
+        let rep: plerkle_serialization::trezoa_geyser_plugin_interface_shims::ReplicaTransactionInfoV2;
         let transaction_info = match transaction_info {
             ReplicaTransactionInfoVersions::V0_0_2(ti) => {
-                rep = plerkle_serialization::solana_geyser_plugin_interface_shims::ReplicaTransactionInfoV2 {
+                rep = plerkle_serialization::trezoa_geyser_plugin_interface_shims::ReplicaTransactionInfoV2 {
                     signature: ti.signature,
                     is_vote: ti.is_vote,
                     transaction: ti.transaction,
@@ -706,7 +706,7 @@ impl GeyserPlugin for Plerkle<'static> {
                 &rep
             }
             ReplicaTransactionInfoVersions::V0_0_1(ti) => {
-                rep = plerkle_serialization::solana_geyser_plugin_interface_shims::ReplicaTransactionInfoV2 {
+                rep = plerkle_serialization::trezoa_geyser_plugin_interface_shims::ReplicaTransactionInfoV2 {
                     signature: ti.signature,
                     is_vote: ti.is_vote,
                     transaction: ti.transaction,

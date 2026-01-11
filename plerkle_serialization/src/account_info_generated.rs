@@ -17,7 +17,7 @@ pub struct AccountInfo<'a> {
   pub _tab: flatbuffers::Table<'a>,
 }
 
-impl<'a> flatbuffers::Follow<'a> for AccountInfo<'a> {
+itpl<'a> flatbuffers::Follow<'a> for AccountInfo<'a> {
   type Inner = AccountInfo<'a>;
   #[inline]
   unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
@@ -25,7 +25,7 @@ impl<'a> flatbuffers::Follow<'a> for AccountInfo<'a> {
   }
 }
 
-impl<'a> AccountInfo<'a> {
+itpl<'a> AccountInfo<'a> {
   pub const VT_PUBKEY: flatbuffers::VOffsetT = 4;
   pub const VT_LAMPORTS: flatbuffers::VOffsetT = 6;
   pub const VT_OWNER: flatbuffers::VOffsetT = 8;
@@ -133,7 +133,7 @@ impl<'a> AccountInfo<'a> {
   }
 }
 
-impl flatbuffers::Verifiable for AccountInfo<'_> {
+itpl flatbuffers::Verifiable for AccountInfo<'_> {
   #[inline]
   fn run_verifier(
     v: &mut flatbuffers::Verifier, pos: usize
@@ -166,7 +166,7 @@ pub struct AccountInfoArgs<'a> {
     pub is_startup: bool,
     pub seen_at: i64,
 }
-impl<'a> Default for AccountInfoArgs<'a> {
+itpl<'a> Default for AccountInfoArgs<'a> {
   #[inline]
   fn default() -> Self {
     AccountInfoArgs {
@@ -188,7 +188,7 @@ pub struct AccountInfoBuilder<'a: 'b, 'b> {
   fbb_: &'b mut flatbuffers::FlatBufferBuilder<'a>,
   start_: flatbuffers::WIPOffset<flatbuffers::TableUnfinishedWIPOffset>,
 }
-impl<'a: 'b, 'b> AccountInfoBuilder<'a, 'b> {
+itpl<'a: 'b, 'b> AccountInfoBuilder<'a, 'b> {
   #[inline]
   pub fn add_pubkey(&mut self, pubkey: &Pubkey) {
     self.fbb_.push_slot_always::<&Pubkey>(AccountInfo::VT_PUBKEY, pubkey);
@@ -244,7 +244,7 @@ impl<'a: 'b, 'b> AccountInfoBuilder<'a, 'b> {
   }
 }
 
-impl core::fmt::Debug for AccountInfo<'_> {
+itpl core::fmt::Debug for AccountInfo<'_> {
   fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
     let mut ds = f.debug_struct("AccountInfo");
       ds.field("pubkey", &self.pubkey());

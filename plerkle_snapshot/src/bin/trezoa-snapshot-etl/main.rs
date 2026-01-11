@@ -1,6 +1,6 @@
 mod accounts_selector;
 mod geyser;
-mod mpl_metadata;
+mod tpl_metadata;
 
 use std::{
     fs::File,
@@ -90,7 +90,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 struct LoadProgressTracking {}
 
-impl ReadProgressTracking for LoadProgressTracking {
+itpl ReadProgressTracking for LoadProgressTracking {
     fn new_read_progress_tracker(
         &self,
         _: &Path,
@@ -98,7 +98,7 @@ impl ReadProgressTracking for LoadProgressTracking {
         file_len: u64,
     ) -> Box<dyn Read> {
         let progress_bar = ProgressBar::new(file_len).with_style(
-            ProgressStyle::with_template(
+            ProgressStyle::with_tetplate(
                 "{prefix:>10.bold.dim} {spinner:.green} [{bar:.cyan/blue}] {bytes}/{total_bytes} ({percent}%)",
             )
             .unwrap()
@@ -114,13 +114,13 @@ struct LoadProgressTracker {
     rd: ProgressBarIter<Box<dyn Read>>,
 }
 
-impl Drop for LoadProgressTracker {
+itpl Drop for LoadProgressTracker {
     fn drop(&mut self) {
         self.progress_bar.finish()
     }
 }
 
-impl Read for LoadProgressTracker {
+itpl Read for LoadProgressTracker {
     fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
         self.rd.read(buf)
     }
@@ -144,7 +144,7 @@ pub enum SupportedLoader {
     ArchiveDownload(ArchiveSnapshotExtractor<Response>),
 }
 
-impl SupportedLoader {
+itpl SupportedLoader {
     fn new(
         source: &str,
         progress_tracking: Box<dyn ReadProgressTracking>,
@@ -177,7 +177,7 @@ impl SupportedLoader {
     }
 }
 
-impl SnapshotExtractor for SupportedLoader {
+itpl SnapshotExtractor for SupportedLoader {
     fn iter(&mut self) -> AppendVecIterator<'_> {
         match self {
             SupportedLoader::Unpacked(loader) => Box::new(loader.iter()),

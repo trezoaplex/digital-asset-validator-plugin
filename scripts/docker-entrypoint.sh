@@ -41,7 +41,7 @@ for f in $SNAPSHOTDIR; do
         echo -e "$YELLOW$(date "$TIMESTAMP_FORMAT") Processing $f...$NC"
         # note: accounts selector config is copied directly in the Dockerfile.
         # due to that we can hardocde the path here.
-        CMD="./solana-snapshot-etl \"$f\" --accounts-selector-config=accounts-selector-config.json"
+        CMD="./trezoa-snapshot-etl \"$f\" --accounts-selector-config=accounts-selector-config.json"
         echo -e "$BLUE$(date "$TIMESTAMP_FORMAT") Running command: $CMD$NC"
 
         eval $CMD

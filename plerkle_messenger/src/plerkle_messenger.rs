@@ -22,7 +22,7 @@ pub struct RecvData {
     pub data: Vec<u8>,
 }
 
-impl RecvData {
+itpl RecvData {
     pub fn new(id: String, data: Vec<u8>) -> Self {
         RecvData { id, data, tries: 0 }
     }
@@ -59,7 +59,7 @@ pub trait Messenger: Sync + Send {
     // Ack-ing messages is made a bit awkward by the current interface layout because
     // the sequence of msgs returned by `recv` will mutably borrow `self`, and calling
     // `ack_msg` need to do the same thing, which isn't possible while that returned `Vec`
-    // is alive or the borrow checker complains. We can do stuff like making `recv` and `ack`
+    // is alive or the borrow checker cotplains. We can do stuff like making `recv` and `ack`
     // require interior mutability, but that or other alternatives are non-trivial refactoring
     // efforts best applied after we get more data about how the system performs and what
     // changes we'd like to do overall.
@@ -92,7 +92,7 @@ pub async fn select_messenger_read(
             .await
             .map(|a| Box::new(a) as Box<dyn Messenger>),
         _ => Err(MessengerError::ConfigurationError {
-            msg: "This Messenger type is not valid or not unimplemented.".to_string(),
+            msg: "This Messenger type is not valid or not unitplemented.".to_string(),
         }),
     }
 }
@@ -108,7 +108,7 @@ pub async fn select_messenger_stream(
             RedisPoolMessenger::new(config).await.map(|a| Box::new(a) as Box<dyn MessageStreamer>)
         }
         _ => Err(MessengerError::ConfigurationError {
-            msg: "This Messenger type is not valid, unimplemented or you don't have the right crate features on.".to_string()
+            msg: "This Messenger type is not valid, unitplemented or you don't have the right crate features on.".to_string()
         })
     }
 }
@@ -123,7 +123,7 @@ pub enum MessengerType {
     Invalid,
 }
 
-impl Default for MessengerType {
+itpl Default for MessengerType {
     fn default() -> Self {
         MessengerType::Redis
     }
@@ -135,7 +135,7 @@ pub struct MessengerConfig {
     pub connection_config: Dict,
 }
 
-impl Clone for MessengerConfig {
+itpl Clone for MessengerConfig {
     fn clone(&self) -> Self {
         let mut d: BTreeMap<String, Value> = BTreeMap::new();
         for (k, i) in self.connection_config.iter() {
@@ -148,7 +148,7 @@ impl Clone for MessengerConfig {
     }
 }
 
-impl MessengerConfig {
+itpl MessengerConfig {
     pub fn get(&self, key: &str) -> Option<&Value> {
         self.connection_config.get(key)
     }

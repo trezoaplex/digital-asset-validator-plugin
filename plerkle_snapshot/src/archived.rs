@@ -25,7 +25,7 @@ where
     entries: Option<Entries<'static, zstd::Decoder<'static, BufReader<Source>>>>,
 }
 
-impl<Source> SnapshotExtractor for ArchiveSnapshotExtractor<Source>
+itpl<Source> SnapshotExtractor for ArchiveSnapshotExtractor<Source>
 where
     Source: Read + Unpin + 'static,
 {
@@ -34,7 +34,7 @@ where
     }
 }
 
-impl<Source> ArchiveSnapshotExtractor<Source>
+itpl<Source> ArchiveSnapshotExtractor<Source>
 where
     Source: Read + Unpin + 'static,
 {
@@ -89,7 +89,7 @@ where
         })
     }
 
-    fn unboxed_iter(&mut self) -> impl Iterator<Item = Result<AppendVec>> + '_ {
+    fn unboxed_iter(&mut self) -> itpl Iterator<Item = Result<AppendVec>> + '_ {
         self.entries.take().into_iter().flatten().filter_map(|entry| {
             let mut entry = match entry {
                 Ok(x) => x,
@@ -152,7 +152,7 @@ where
     }
 }
 
-impl ArchiveSnapshotExtractor<File> {
+itpl ArchiveSnapshotExtractor<File> {
     pub fn open(path: &Path) -> Result<Self> {
         Self::from_reader(File::open(path)?)
     }

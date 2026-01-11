@@ -1,13 +1,13 @@
 ## Digital Asset Validator Plugin
 
-This repo houses a validator plugin that is a key part of the Metaplex's Digital Asset RPC API. It is responsible for getting
-information out of the Solana validator and sending it to a message bus in a binary format. While this component was
+This repo houses a validator plugin that is a key part of the Trezoaplex's Digital Asset RPC API. It is responsible for getting
+information out of the Trezoa validator and sending it to a message bus in a binary format. While this component was
 built to serve the APIs, it was designed to allow any message bus tech to be used. That being said, it can be used for many use cases.
 
 ## WARNING
 
 ```
-Solana 1.10.41 or greater is required. Your calling components must support V2 GeyserPlugin types
+Trezoa 1.10.41 or greater is required. Your calling components must support V2 GeyserPlugin types
 ```
 
 It is built on the following principles.
@@ -22,11 +22,11 @@ It is built on the following principles.
 1. Plerkle -> Geyser Plugin that sends raw information to a message bus using Messenger
 2. Messenger -> A message bus agnostic Messaging Library that sends Transaction, Account, Block and Slot updates in the Plerkle Serialization format.
 3. Plerkle Serialization -> FlatBuffers based serialization code and schemas. This is the wire-format of Plerkle.
-4. Plerkle Snapshot -> ETL for Solana accounts snapshot.
+4. Plerkle Snapshot -> ETL for Trezoa accounts snapshot.
 
 ## Developing
 
-If you are building the Metaplex RPC API infrastructure please follow the instructions in [Metaplex RPC API infrastructure](https://github.com/metaplex-foundation/digital-asset-rpc-infrastructure).
+If you are building the Trezoaplex RPC API infrastructure please follow the instructions in [Trezoaplex RPC API infrastructure](https://github.com/metaplex-foundation/digital-asset-rpc-infrastructure).
 
 If you are using this plugin for your bespoke use case then the build steps are below.
 
@@ -57,7 +57,7 @@ Instead of a `.so` file, look for `libplerkle.dylib`. The loader does not really
 The plugin config for plerkle must have this format, but you can put whatever keys you want
 
 ```json
-EXAMPLE PLEASE DONT CONSIDER THIS THE PERFECT CONFIG
+EXATPLE PLEASE DONT CONSIDER THIS THE PERFECT CONFIG
 {
   "libpath": "/.../libplerkle.so",
   "enable_metrics": false,
@@ -77,7 +77,7 @@ EXAMPLE PLEASE DONT CONSIDER THIS THE PERFECT CONFIG
 ```
 
 This config file points to where your plugin library file is, and what programs it is listening to.
-This is the standard Solana geyser plugin config file that the validator reads.
+This is the standard Trezoa geyser plugin config file that the validator reads.
 
 There are some other bits of configuration needed. Environment Variables.
 The process running the validator must have access to environment variables. Those variables are as follows
@@ -89,7 +89,7 @@ PLUGIN_MESSENGER_CONFIG={ messenger_type="Redis", connection_config={ redis_conn
 
 The PLUGIN_MESSENGER_CONFIG determines which compiled messenger to select and a specific configuration for the messenger.
 
-#### Additional Configuration Examples
+#### Additional Configuration Exatples
 
 **_Producer Configuration_**
 
@@ -168,9 +168,9 @@ This is because of this line in the `docker-compose.yml` file.
 
 You can comment this out if you dont want it.
 
-### Using docker output for solana and geyser artifacts
+### Using docker output for trezoa and geyser artifacts
 
-You can run `./docker/build.sh` to create a build of the geyser plugin and solana, then output the artifacts
+You can run `./docker/build.sh` to create a build of the geyser plugin and trezoa, then output the artifacts
 to your local filesystem so you can run the validator.
 
 Note that differences in image distro could cause incompatible GLibc versions.
@@ -184,9 +184,9 @@ plerkle_serialization-https://crates.io/crates/plerkle_serialization
 
 ## Snapshot ETL
 
-The Plerkle snapshot tool can be used for parsing Solana account snapshots. The repository already includes a pre-configured `accounts-selector-config.json` file, which is ready to use. The only thing you might want to modify is the list of programs in `accounts-selector-config.json`; otherwise, you can leave the configurations as they are.
+The Plerkle snapshot tool can be used for parsing Trezoa account snapshots. The repository already includes a pre-configured `accounts-selector-config.json` file, which is ready to use. The only thing you might want to modify is the list of programs in `accounts-selector-config.json`; otherwise, you can leave the configurations as they are.
 
-Before running the tool, it's important to create an .env file, modeled after .env.example. In this file, you should specify the path to the directory containing the snapshots as well as the snapshot redis connection details.
+Before running the tool, it's important to create an .env file, modeled after .env.exatple. In this file, you should specify the path to the directory containing the snapshots as well as the snapshot redis connection details.
 
 Once everything is set up, you can build the Docker container for ETL by running:
 

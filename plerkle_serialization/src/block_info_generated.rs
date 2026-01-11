@@ -26,7 +26,7 @@ pub const ENUM_VALUES_REWARD_TYPE: [RewardType; 4] = [
 #[repr(transparent)]
 pub struct RewardType(pub u8);
 #[allow(non_upper_case_globals)]
-impl RewardType {
+itpl RewardType {
   pub const Fee: Self = Self(0);
   pub const Rent: Self = Self(1);
   pub const Staking: Self = Self(2);
@@ -51,7 +51,7 @@ impl RewardType {
     }
   }
 }
-impl core::fmt::Debug for RewardType {
+itpl core::fmt::Debug for RewardType {
   fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
     if let Some(name) = self.variant_name() {
       f.write_str(name)
@@ -60,7 +60,7 @@ impl core::fmt::Debug for RewardType {
     }
   }
 }
-impl<'a> flatbuffers::Follow<'a> for RewardType {
+itpl<'a> flatbuffers::Follow<'a> for RewardType {
   type Inner = Self;
   #[inline]
   unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
@@ -69,15 +69,15 @@ impl<'a> flatbuffers::Follow<'a> for RewardType {
   }
 }
 
-impl flatbuffers::Push for RewardType {
+itpl flatbuffers::Push for RewardType {
     type Output = RewardType;
     #[inline]
     unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
-        flatbuffers::emplace_scalar::<u8>(dst, self.0);
+        flatbuffers::etplace_scalar::<u8>(dst, self.0);
     }
 }
 
-impl flatbuffers::EndianScalar for RewardType {
+itpl flatbuffers::EndianScalar for RewardType {
   type Scalar = u8;
   #[inline]
   fn to_little_endian(self) -> u8 {
@@ -91,7 +91,7 @@ impl flatbuffers::EndianScalar for RewardType {
   }
 }
 
-impl<'a> flatbuffers::Verifiable for RewardType {
+itpl<'a> flatbuffers::Verifiable for RewardType {
   #[inline]
   fn run_verifier(
     v: &mut flatbuffers::Verifier, pos: usize
@@ -101,7 +101,7 @@ impl<'a> flatbuffers::Verifiable for RewardType {
   }
 }
 
-impl flatbuffers::SimpleToVerifyInSlice for RewardType {}
+itpl flatbuffers::SitpleToVerifyInSlice for RewardType {}
 pub enum RewardOffset {}
 #[derive(Copy, Clone, PartialEq, Eq)]
 
@@ -109,7 +109,7 @@ pub struct Reward<'a> {
   pub _tab: flatbuffers::Table<'a>,
 }
 
-impl<'a> flatbuffers::Follow<'a> for Reward<'a> {
+itpl<'a> flatbuffers::Follow<'a> for Reward<'a> {
   type Inner = Reward<'a>;
   #[inline]
   unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
@@ -117,7 +117,7 @@ impl<'a> flatbuffers::Follow<'a> for Reward<'a> {
   }
 }
 
-impl<'a> Reward<'a> {
+itpl<'a> Reward<'a> {
   pub const VT_PUBKEY: flatbuffers::VOffsetT = 4;
   pub const VT_LAMPORTS: flatbuffers::VOffsetT = 6;
   pub const VT_POST_BALANCE: flatbuffers::VOffsetT = 8;
@@ -180,7 +180,7 @@ impl<'a> Reward<'a> {
   }
 }
 
-impl flatbuffers::Verifiable for Reward<'_> {
+itpl flatbuffers::Verifiable for Reward<'_> {
   #[inline]
   fn run_verifier(
     v: &mut flatbuffers::Verifier, pos: usize
@@ -203,7 +203,7 @@ pub struct RewardArgs<'a> {
     pub reward_type: Option<RewardType>,
     pub commission: Option<u8>,
 }
-impl<'a> Default for RewardArgs<'a> {
+itpl<'a> Default for RewardArgs<'a> {
   #[inline]
   fn default() -> Self {
     RewardArgs {
@@ -220,7 +220,7 @@ pub struct RewardBuilder<'a: 'b, 'b> {
   fbb_: &'b mut flatbuffers::FlatBufferBuilder<'a>,
   start_: flatbuffers::WIPOffset<flatbuffers::TableUnfinishedWIPOffset>,
 }
-impl<'a: 'b, 'b> RewardBuilder<'a, 'b> {
+itpl<'a: 'b, 'b> RewardBuilder<'a, 'b> {
   #[inline]
   pub fn add_pubkey(&mut self, pubkey: flatbuffers::WIPOffset<flatbuffers::Vector<'b , u8>>) {
     self.fbb_.push_slot_always::<flatbuffers::WIPOffset<_>>(Reward::VT_PUBKEY, pubkey);
@@ -256,7 +256,7 @@ impl<'a: 'b, 'b> RewardBuilder<'a, 'b> {
   }
 }
 
-impl core::fmt::Debug for Reward<'_> {
+itpl core::fmt::Debug for Reward<'_> {
   fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
     let mut ds = f.debug_struct("Reward");
       ds.field("pubkey", &self.pubkey());
@@ -274,7 +274,7 @@ pub struct BlockInfo<'a> {
   pub _tab: flatbuffers::Table<'a>,
 }
 
-impl<'a> flatbuffers::Follow<'a> for BlockInfo<'a> {
+itpl<'a> flatbuffers::Follow<'a> for BlockInfo<'a> {
   type Inner = BlockInfo<'a>;
   #[inline]
   unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
@@ -282,7 +282,7 @@ impl<'a> flatbuffers::Follow<'a> for BlockInfo<'a> {
   }
 }
 
-impl<'a> BlockInfo<'a> {
+itpl<'a> BlockInfo<'a> {
   pub const VT_SLOT: flatbuffers::VOffsetT = 4;
   pub const VT_BLOCKHASH: flatbuffers::VOffsetT = 6;
   pub const VT_REWARDS: flatbuffers::VOffsetT = 8;
@@ -354,7 +354,7 @@ impl<'a> BlockInfo<'a> {
   }
 }
 
-impl flatbuffers::Verifiable for BlockInfo<'_> {
+itpl flatbuffers::Verifiable for BlockInfo<'_> {
   #[inline]
   fn run_verifier(
     v: &mut flatbuffers::Verifier, pos: usize
@@ -379,7 +379,7 @@ pub struct BlockInfoArgs<'a> {
     pub block_height: Option<u64>,
     pub seen_at: i64,
 }
-impl<'a> Default for BlockInfoArgs<'a> {
+itpl<'a> Default for BlockInfoArgs<'a> {
   #[inline]
   fn default() -> Self {
     BlockInfoArgs {
@@ -397,7 +397,7 @@ pub struct BlockInfoBuilder<'a: 'b, 'b> {
   fbb_: &'b mut flatbuffers::FlatBufferBuilder<'a>,
   start_: flatbuffers::WIPOffset<flatbuffers::TableUnfinishedWIPOffset>,
 }
-impl<'a: 'b, 'b> BlockInfoBuilder<'a, 'b> {
+itpl<'a: 'b, 'b> BlockInfoBuilder<'a, 'b> {
   #[inline]
   pub fn add_slot(&mut self, slot: u64) {
     self.fbb_.push_slot::<u64>(BlockInfo::VT_SLOT, slot, 0);
@@ -437,7 +437,7 @@ impl<'a: 'b, 'b> BlockInfoBuilder<'a, 'b> {
   }
 }
 
-impl core::fmt::Debug for BlockInfo<'_> {
+itpl core::fmt::Debug for BlockInfo<'_> {
   fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
     let mut ds = f.debug_struct("BlockInfo");
       ds.field("slot", &self.slot());

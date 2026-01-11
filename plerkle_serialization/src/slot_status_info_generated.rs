@@ -25,7 +25,7 @@ pub const ENUM_VALUES_STATUS: [Status; 3] = [
 #[repr(transparent)]
 pub struct Status(pub i8);
 #[allow(non_upper_case_globals)]
-impl Status {
+itpl Status {
   pub const Processed: Self = Self(0);
   pub const Rooted: Self = Self(1);
   pub const Confirmed: Self = Self(2);
@@ -47,7 +47,7 @@ impl Status {
     }
   }
 }
-impl core::fmt::Debug for Status {
+itpl core::fmt::Debug for Status {
   fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
     if let Some(name) = self.variant_name() {
       f.write_str(name)
@@ -56,7 +56,7 @@ impl core::fmt::Debug for Status {
     }
   }
 }
-impl<'a> flatbuffers::Follow<'a> for Status {
+itpl<'a> flatbuffers::Follow<'a> for Status {
   type Inner = Self;
   #[inline]
   unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
@@ -65,15 +65,15 @@ impl<'a> flatbuffers::Follow<'a> for Status {
   }
 }
 
-impl flatbuffers::Push for Status {
+itpl flatbuffers::Push for Status {
     type Output = Status;
     #[inline]
     unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
-        flatbuffers::emplace_scalar::<i8>(dst, self.0);
+        flatbuffers::etplace_scalar::<i8>(dst, self.0);
     }
 }
 
-impl flatbuffers::EndianScalar for Status {
+itpl flatbuffers::EndianScalar for Status {
   type Scalar = i8;
   #[inline]
   fn to_little_endian(self) -> i8 {
@@ -87,7 +87,7 @@ impl flatbuffers::EndianScalar for Status {
   }
 }
 
-impl<'a> flatbuffers::Verifiable for Status {
+itpl<'a> flatbuffers::Verifiable for Status {
   #[inline]
   fn run_verifier(
     v: &mut flatbuffers::Verifier, pos: usize
@@ -97,7 +97,7 @@ impl<'a> flatbuffers::Verifiable for Status {
   }
 }
 
-impl flatbuffers::SimpleToVerifyInSlice for Status {}
+itpl flatbuffers::SitpleToVerifyInSlice for Status {}
 pub enum SlotStatusInfoOffset {}
 #[derive(Copy, Clone, PartialEq, Eq)]
 
@@ -105,7 +105,7 @@ pub struct SlotStatusInfo<'a> {
   pub _tab: flatbuffers::Table<'a>,
 }
 
-impl<'a> flatbuffers::Follow<'a> for SlotStatusInfo<'a> {
+itpl<'a> flatbuffers::Follow<'a> for SlotStatusInfo<'a> {
   type Inner = SlotStatusInfo<'a>;
   #[inline]
   unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
@@ -113,7 +113,7 @@ impl<'a> flatbuffers::Follow<'a> for SlotStatusInfo<'a> {
   }
 }
 
-impl<'a> SlotStatusInfo<'a> {
+itpl<'a> SlotStatusInfo<'a> {
   pub const VT_SLOT: flatbuffers::VOffsetT = 4;
   pub const VT_PARENT: flatbuffers::VOffsetT = 6;
   pub const VT_STATUS: flatbuffers::VOffsetT = 8;
@@ -167,7 +167,7 @@ impl<'a> SlotStatusInfo<'a> {
   }
 }
 
-impl flatbuffers::Verifiable for SlotStatusInfo<'_> {
+itpl flatbuffers::Verifiable for SlotStatusInfo<'_> {
   #[inline]
   fn run_verifier(
     v: &mut flatbuffers::Verifier, pos: usize
@@ -188,7 +188,7 @@ pub struct SlotStatusInfoArgs {
     pub status: Status,
     pub seen_at: i64,
 }
-impl<'a> Default for SlotStatusInfoArgs {
+itpl<'a> Default for SlotStatusInfoArgs {
   #[inline]
   fn default() -> Self {
     SlotStatusInfoArgs {
@@ -204,7 +204,7 @@ pub struct SlotStatusInfoBuilder<'a: 'b, 'b> {
   fbb_: &'b mut flatbuffers::FlatBufferBuilder<'a>,
   start_: flatbuffers::WIPOffset<flatbuffers::TableUnfinishedWIPOffset>,
 }
-impl<'a: 'b, 'b> SlotStatusInfoBuilder<'a, 'b> {
+itpl<'a: 'b, 'b> SlotStatusInfoBuilder<'a, 'b> {
   #[inline]
   pub fn add_slot(&mut self, slot: u64) {
     self.fbb_.push_slot::<u64>(SlotStatusInfo::VT_SLOT, slot, 0);
@@ -236,7 +236,7 @@ impl<'a: 'b, 'b> SlotStatusInfoBuilder<'a, 'b> {
   }
 }
 
-impl core::fmt::Debug for SlotStatusInfo<'_> {
+itpl core::fmt::Debug for SlotStatusInfo<'_> {
   fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
     let mut ds = f.debug_struct("SlotStatusInfo");
       ds.field("slot", &self.slot());

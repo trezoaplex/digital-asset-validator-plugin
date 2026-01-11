@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Source:
-# https://github.com/solana-labs/solana-accountsdb-plugin-postgres/blob/master/ci/rust-version.sh
+# https://github.com/trezoa-labs/trezoa-accountsdb-plugin-postgres/blob/master/ci/rust-version.sh
 
 #
 # This file maintains the rust versions for use by CI.

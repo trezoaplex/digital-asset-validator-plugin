@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
-# Run a minimal Solana cluster.  Ctrl-C to exit.
+# Run a minimal Trezoa cluster.  Ctrl-C to exit.
 #
-# Before running this script ensure standard Solana programs are available
+# Before running this script ensure standard Trezoa programs are available
 # in the PATH, or that `cargo build` ran successfully
 # change
 #
@@ -76,4 +76,4 @@ args=(
 # shellcheck disable=SC2086
 cat /plugin-config/accountsdb-plugin-config.json
 ls -la /so/
-solana-test-validator  "${programs[@]}" "${args[@]}" $SOLANA_RUN_SH_VALIDATOR_ARGS
+trezoa-test-validator  "${programs[@]}" "${args[@]}" $SOLANA_RUN_SH_VALIDATOR_ARGS

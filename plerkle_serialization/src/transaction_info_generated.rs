@@ -26,7 +26,7 @@ pub const ENUM_VALUES_TRANSACTION_VERSION: [TransactionVersion; 2] = [
 #[repr(transparent)]
 pub struct TransactionVersion(pub i8);
 #[allow(non_upper_case_globals)]
-impl TransactionVersion {
+itpl TransactionVersion {
   pub const Legacy: Self = Self(0);
   pub const V0: Self = Self(1);
 
@@ -45,7 +45,7 @@ impl TransactionVersion {
     }
   }
 }
-impl core::fmt::Debug for TransactionVersion {
+itpl core::fmt::Debug for TransactionVersion {
   fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
     if let Some(name) = self.variant_name() {
       f.write_str(name)
@@ -54,7 +54,7 @@ impl core::fmt::Debug for TransactionVersion {
     }
   }
 }
-impl<'a> flatbuffers::Follow<'a> for TransactionVersion {
+itpl<'a> flatbuffers::Follow<'a> for TransactionVersion {
   type Inner = Self;
   #[inline]
   unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
@@ -63,15 +63,15 @@ impl<'a> flatbuffers::Follow<'a> for TransactionVersion {
   }
 }
 
-impl flatbuffers::Push for TransactionVersion {
+itpl flatbuffers::Push for TransactionVersion {
     type Output = TransactionVersion;
     #[inline]
     unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
-        flatbuffers::emplace_scalar::<i8>(dst, self.0);
+        flatbuffers::etplace_scalar::<i8>(dst, self.0);
     }
 }
 
-impl flatbuffers::EndianScalar for TransactionVersion {
+itpl flatbuffers::EndianScalar for TransactionVersion {
   type Scalar = i8;
   #[inline]
   fn to_little_endian(self) -> i8 {
@@ -85,7 +85,7 @@ impl flatbuffers::EndianScalar for TransactionVersion {
   }
 }
 
-impl<'a> flatbuffers::Verifiable for TransactionVersion {
+itpl<'a> flatbuffers::Verifiable for TransactionVersion {
   #[inline]
   fn run_verifier(
     v: &mut flatbuffers::Verifier, pos: usize
@@ -95,7 +95,7 @@ impl<'a> flatbuffers::Verifiable for TransactionVersion {
   }
 }
 
-impl flatbuffers::SimpleToVerifyInSlice for TransactionVersion {}
+itpl flatbuffers::SitpleToVerifyInSlice for TransactionVersion {}
 pub enum TransactionInfoOffset {}
 #[derive(Copy, Clone, PartialEq, Eq)]
 
@@ -103,7 +103,7 @@ pub struct TransactionInfo<'a> {
   pub _tab: flatbuffers::Table<'a>,
 }
 
-impl<'a> flatbuffers::Follow<'a> for TransactionInfo<'a> {
+itpl<'a> flatbuffers::Follow<'a> for TransactionInfo<'a> {
   type Inner = TransactionInfo<'a>;
   #[inline]
   unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
@@ -111,7 +111,7 @@ impl<'a> flatbuffers::Follow<'a> for TransactionInfo<'a> {
   }
 }
 
-impl<'a> TransactionInfo<'a> {
+itpl<'a> TransactionInfo<'a> {
   pub const VT_IS_VOTE: flatbuffers::VOffsetT = 4;
   pub const VT_ACCOUNT_KEYS: flatbuffers::VOffsetT = 6;
   pub const VT_LOG_MESSAGES: flatbuffers::VOffsetT = 8;
@@ -228,7 +228,7 @@ impl<'a> TransactionInfo<'a> {
   }
 }
 
-impl flatbuffers::Verifiable for TransactionInfo<'_> {
+itpl flatbuffers::Verifiable for TransactionInfo<'_> {
   #[inline]
   fn run_verifier(
     v: &mut flatbuffers::Verifier, pos: usize
@@ -263,7 +263,7 @@ pub struct TransactionInfoArgs<'a> {
     pub compiled_inner_instructions: Option<flatbuffers::WIPOffset<flatbuffers::Vector<'a, flatbuffers::ForwardsUOffset<CompiledInnerInstructions<'a>>>>>,
     pub version: TransactionVersion,
 }
-impl<'a> Default for TransactionInfoArgs<'a> {
+itpl<'a> Default for TransactionInfoArgs<'a> {
   #[inline]
   fn default() -> Self {
     TransactionInfoArgs {
@@ -286,7 +286,7 @@ pub struct TransactionInfoBuilder<'a: 'b, 'b> {
   fbb_: &'b mut flatbuffers::FlatBufferBuilder<'a>,
   start_: flatbuffers::WIPOffset<flatbuffers::TableUnfinishedWIPOffset>,
 }
-impl<'a: 'b, 'b> TransactionInfoBuilder<'a, 'b> {
+itpl<'a: 'b, 'b> TransactionInfoBuilder<'a, 'b> {
   #[inline]
   pub fn add_is_vote(&mut self, is_vote: bool) {
     self.fbb_.push_slot::<bool>(TransactionInfo::VT_IS_VOTE, is_vote, false);
@@ -346,7 +346,7 @@ impl<'a: 'b, 'b> TransactionInfoBuilder<'a, 'b> {
   }
 }
 
-impl core::fmt::Debug for TransactionInfo<'_> {
+itpl core::fmt::Debug for TransactionInfo<'_> {
   fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
     let mut ds = f.debug_struct("TransactionInfo");
       ds.field("is_vote", &self.is_vote());
@@ -370,7 +370,7 @@ pub struct InnerInstructions<'a> {
   pub _tab: flatbuffers::Table<'a>,
 }
 
-impl<'a> flatbuffers::Follow<'a> for InnerInstructions<'a> {
+itpl<'a> flatbuffers::Follow<'a> for InnerInstructions<'a> {
   type Inner = InnerInstructions<'a>;
   #[inline]
   unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
@@ -378,7 +378,7 @@ impl<'a> flatbuffers::Follow<'a> for InnerInstructions<'a> {
   }
 }
 
-impl<'a> InnerInstructions<'a> {
+itpl<'a> InnerInstructions<'a> {
   pub const VT_INDEX: flatbuffers::VOffsetT = 4;
   pub const VT_INSTRUCTIONS: flatbuffers::VOffsetT = 6;
 
@@ -414,7 +414,7 @@ impl<'a> InnerInstructions<'a> {
   }
 }
 
-impl flatbuffers::Verifiable for InnerInstructions<'_> {
+itpl flatbuffers::Verifiable for InnerInstructions<'_> {
   #[inline]
   fn run_verifier(
     v: &mut flatbuffers::Verifier, pos: usize
@@ -431,7 +431,7 @@ pub struct InnerInstructionsArgs<'a> {
     pub index: u8,
     pub instructions: Option<flatbuffers::WIPOffset<flatbuffers::Vector<'a, flatbuffers::ForwardsUOffset<CompiledInstruction<'a>>>>>,
 }
-impl<'a> Default for InnerInstructionsArgs<'a> {
+itpl<'a> Default for InnerInstructionsArgs<'a> {
   #[inline]
   fn default() -> Self {
     InnerInstructionsArgs {
@@ -445,7 +445,7 @@ pub struct InnerInstructionsBuilder<'a: 'b, 'b> {
   fbb_: &'b mut flatbuffers::FlatBufferBuilder<'a>,
   start_: flatbuffers::WIPOffset<flatbuffers::TableUnfinishedWIPOffset>,
 }
-impl<'a: 'b, 'b> InnerInstructionsBuilder<'a, 'b> {
+itpl<'a: 'b, 'b> InnerInstructionsBuilder<'a, 'b> {
   #[inline]
   pub fn add_index(&mut self, index: u8) {
     self.fbb_.push_slot::<u8>(InnerInstructions::VT_INDEX, index, 0);
@@ -469,7 +469,7 @@ impl<'a: 'b, 'b> InnerInstructionsBuilder<'a, 'b> {
   }
 }
 
-impl core::fmt::Debug for InnerInstructions<'_> {
+itpl core::fmt::Debug for InnerInstructions<'_> {
   fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
     let mut ds = f.debug_struct("InnerInstructions");
       ds.field("index", &self.index());
@@ -484,7 +484,7 @@ pub struct CompiledInnerInstructions<'a> {
   pub _tab: flatbuffers::Table<'a>,
 }
 
-impl<'a> flatbuffers::Follow<'a> for CompiledInnerInstructions<'a> {
+itpl<'a> flatbuffers::Follow<'a> for CompiledInnerInstructions<'a> {
   type Inner = CompiledInnerInstructions<'a>;
   #[inline]
   unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
@@ -492,7 +492,7 @@ impl<'a> flatbuffers::Follow<'a> for CompiledInnerInstructions<'a> {
   }
 }
 
-impl<'a> CompiledInnerInstructions<'a> {
+itpl<'a> CompiledInnerInstructions<'a> {
   pub const VT_INDEX: flatbuffers::VOffsetT = 4;
   pub const VT_INSTRUCTIONS: flatbuffers::VOffsetT = 6;
 
@@ -528,7 +528,7 @@ impl<'a> CompiledInnerInstructions<'a> {
   }
 }
 
-impl flatbuffers::Verifiable for CompiledInnerInstructions<'_> {
+itpl flatbuffers::Verifiable for CompiledInnerInstructions<'_> {
   #[inline]
   fn run_verifier(
     v: &mut flatbuffers::Verifier, pos: usize
@@ -545,7 +545,7 @@ pub struct CompiledInnerInstructionsArgs<'a> {
     pub index: u8,
     pub instructions: Option<flatbuffers::WIPOffset<flatbuffers::Vector<'a, flatbuffers::ForwardsUOffset<CompiledInnerInstruction<'a>>>>>,
 }
-impl<'a> Default for CompiledInnerInstructionsArgs<'a> {
+itpl<'a> Default for CompiledInnerInstructionsArgs<'a> {
   #[inline]
   fn default() -> Self {
     CompiledInnerInstructionsArgs {
@@ -559,7 +559,7 @@ pub struct CompiledInnerInstructionsBuilder<'a: 'b, 'b> {
   fbb_: &'b mut flatbuffers::FlatBufferBuilder<'a>,
   start_: flatbuffers::WIPOffset<flatbuffers::TableUnfinishedWIPOffset>,
 }
-impl<'a: 'b, 'b> CompiledInnerInstructionsBuilder<'a, 'b> {
+itpl<'a: 'b, 'b> CompiledInnerInstructionsBuilder<'a, 'b> {
   #[inline]
   pub fn add_index(&mut self, index: u8) {
     self.fbb_.push_slot::<u8>(CompiledInnerInstructions::VT_INDEX, index, 0);
@@ -583,7 +583,7 @@ impl<'a: 'b, 'b> CompiledInnerInstructionsBuilder<'a, 'b> {
   }
 }
 
-impl core::fmt::Debug for CompiledInnerInstructions<'_> {
+itpl core::fmt::Debug for CompiledInnerInstructions<'_> {
   fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
     let mut ds = f.debug_struct("CompiledInnerInstructions");
       ds.field("index", &self.index());

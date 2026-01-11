@@ -1,3 +1,3 @@
-mod solana;
+mod trezoa;
 
-pub use solana::*;
+pub use trezoa::*;

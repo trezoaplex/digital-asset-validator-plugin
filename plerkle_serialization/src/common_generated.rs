@@ -13,12 +13,12 @@ use self::flatbuffers::{EndianScalar, Follow};
 #[repr(transparent)]
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub struct Pubkey(pub [u8; 32]);
-impl Default for Pubkey { 
+itpl Default for Pubkey { 
   fn default() -> Self { 
     Self([0; 32])
   }
 }
-impl core::fmt::Debug for Pubkey {
+itpl core::fmt::Debug for Pubkey {
   fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
     f.debug_struct("Pubkey")
       .field("key", &self.key())
@@ -26,22 +26,22 @@ impl core::fmt::Debug for Pubkey {
   }
 }
 
-impl flatbuffers::SimpleToVerifyInSlice for Pubkey {}
-impl<'a> flatbuffers::Follow<'a> for Pubkey {
+itpl flatbuffers::SitpleToVerifyInSlice for Pubkey {}
+itpl<'a> flatbuffers::Follow<'a> for Pubkey {
   type Inner = &'a Pubkey;
   #[inline]
   unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
     <&'a Pubkey>::follow(buf, loc)
   }
 }
-impl<'a> flatbuffers::Follow<'a> for &'a Pubkey {
+itpl<'a> flatbuffers::Follow<'a> for &'a Pubkey {
   type Inner = &'a Pubkey;
   #[inline]
   unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
     flatbuffers::follow_cast_ref::<Pubkey>(buf, loc)
   }
 }
-impl<'b> flatbuffers::Push for Pubkey {
+itpl<'b> flatbuffers::Push for Pubkey {
     type Output = Pubkey;
     #[inline]
     unsafe fn push(&self, dst: &mut [u8], _written_len: usize) {
@@ -50,7 +50,7 @@ impl<'b> flatbuffers::Push for Pubkey {
     }
 }
 
-impl<'a> flatbuffers::Verifiable for Pubkey {
+itpl<'a> flatbuffers::Verifiable for Pubkey {
   #[inline]
   fn run_verifier(
     v: &mut flatbuffers::Verifier, pos: usize
@@ -60,7 +60,7 @@ impl<'a> flatbuffers::Verifiable for Pubkey {
   }
 }
 
-impl<'a> Pubkey {
+itpl<'a> Pubkey {
   #[allow(clippy::too_many_arguments)]
   pub fn new(
     key: &[u8; 32],
@@ -81,7 +81,7 @@ impl<'a> Pubkey {
     // Safety:
     // Created from a valid Table for this object
     // Which contains a valid array in this slot
-    unsafe { flatbuffers::emplace_scalar_array(&mut self.0, 0, items) };
+    unsafe { flatbuffers::etplace_scalar_array(&mut self.0, 0, items) };
   }
 
 }

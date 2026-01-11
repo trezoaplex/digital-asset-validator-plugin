@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Source:
-# https://github.com/solana-labs/solana-accountsdb-plugin-postgres/blob/master/ci/cargo-build-test.sh
+# https://github.com/trezoa-labs/trezoa-accountsdb-plugin-postgres/blob/master/ci/cargo-build-test.sh
 
 set -e
 cd "$(dirname "$0")/.."

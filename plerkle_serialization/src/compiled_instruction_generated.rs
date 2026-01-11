@@ -17,7 +17,7 @@ pub struct CompiledInstruction<'a> {
   pub _tab: flatbuffers::Table<'a>,
 }
 
-impl<'a> flatbuffers::Follow<'a> for CompiledInstruction<'a> {
+itpl<'a> flatbuffers::Follow<'a> for CompiledInstruction<'a> {
   type Inner = CompiledInstruction<'a>;
   #[inline]
   unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
@@ -25,7 +25,7 @@ impl<'a> flatbuffers::Follow<'a> for CompiledInstruction<'a> {
   }
 }
 
-impl<'a> CompiledInstruction<'a> {
+itpl<'a> CompiledInstruction<'a> {
   pub const VT_PROGRAM_ID_INDEX: flatbuffers::VOffsetT = 4;
   pub const VT_ACCOUNTS: flatbuffers::VOffsetT = 6;
   pub const VT_DATA: flatbuffers::VOffsetT = 8;
@@ -70,7 +70,7 @@ impl<'a> CompiledInstruction<'a> {
   }
 }
 
-impl flatbuffers::Verifiable for CompiledInstruction<'_> {
+itpl flatbuffers::Verifiable for CompiledInstruction<'_> {
   #[inline]
   fn run_verifier(
     v: &mut flatbuffers::Verifier, pos: usize
@@ -89,7 +89,7 @@ pub struct CompiledInstructionArgs<'a> {
     pub accounts: Option<flatbuffers::WIPOffset<flatbuffers::Vector<'a, u8>>>,
     pub data: Option<flatbuffers::WIPOffset<flatbuffers::Vector<'a, u8>>>,
 }
-impl<'a> Default for CompiledInstructionArgs<'a> {
+itpl<'a> Default for CompiledInstructionArgs<'a> {
   #[inline]
   fn default() -> Self {
     CompiledInstructionArgs {
@@ -104,7 +104,7 @@ pub struct CompiledInstructionBuilder<'a: 'b, 'b> {
   fbb_: &'b mut flatbuffers::FlatBufferBuilder<'a>,
   start_: flatbuffers::WIPOffset<flatbuffers::TableUnfinishedWIPOffset>,
 }
-impl<'a: 'b, 'b> CompiledInstructionBuilder<'a, 'b> {
+itpl<'a: 'b, 'b> CompiledInstructionBuilder<'a, 'b> {
   #[inline]
   pub fn add_program_id_index(&mut self, program_id_index: u8) {
     self.fbb_.push_slot::<u8>(CompiledInstruction::VT_PROGRAM_ID_INDEX, program_id_index, 0);
@@ -132,7 +132,7 @@ impl<'a: 'b, 'b> CompiledInstructionBuilder<'a, 'b> {
   }
 }
 
-impl core::fmt::Debug for CompiledInstruction<'_> {
+itpl core::fmt::Debug for CompiledInstruction<'_> {
   fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
     let mut ds = f.debug_struct("CompiledInstruction");
       ds.field("program_id_index", &self.program_id_index());
@@ -148,7 +148,7 @@ pub struct CompiledInnerInstruction<'a> {
   pub _tab: flatbuffers::Table<'a>,
 }
 
-impl<'a> flatbuffers::Follow<'a> for CompiledInnerInstruction<'a> {
+itpl<'a> flatbuffers::Follow<'a> for CompiledInnerInstruction<'a> {
   type Inner = CompiledInnerInstruction<'a>;
   #[inline]
   unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
@@ -156,7 +156,7 @@ impl<'a> flatbuffers::Follow<'a> for CompiledInnerInstruction<'a> {
   }
 }
 
-impl<'a> CompiledInnerInstruction<'a> {
+itpl<'a> CompiledInnerInstruction<'a> {
   pub const VT_COMPILED_INSTRUCTION: flatbuffers::VOffsetT = 4;
   pub const VT_STACK_HEIGHT: flatbuffers::VOffsetT = 6;
 
@@ -192,7 +192,7 @@ impl<'a> CompiledInnerInstruction<'a> {
   }
 }
 
-impl flatbuffers::Verifiable for CompiledInnerInstruction<'_> {
+itpl flatbuffers::Verifiable for CompiledInnerInstruction<'_> {
   #[inline]
   fn run_verifier(
     v: &mut flatbuffers::Verifier, pos: usize
@@ -209,7 +209,7 @@ pub struct CompiledInnerInstructionArgs<'a> {
     pub compiled_instruction: Option<flatbuffers::WIPOffset<CompiledInstruction<'a>>>,
     pub stack_height: u8,
 }
-impl<'a> Default for CompiledInnerInstructionArgs<'a> {
+itpl<'a> Default for CompiledInnerInstructionArgs<'a> {
   #[inline]
   fn default() -> Self {
     CompiledInnerInstructionArgs {
@@ -223,7 +223,7 @@ pub struct CompiledInnerInstructionBuilder<'a: 'b, 'b> {
   fbb_: &'b mut flatbuffers::FlatBufferBuilder<'a>,
   start_: flatbuffers::WIPOffset<flatbuffers::TableUnfinishedWIPOffset>,
 }
-impl<'a: 'b, 'b> CompiledInnerInstructionBuilder<'a, 'b> {
+itpl<'a: 'b, 'b> CompiledInnerInstructionBuilder<'a, 'b> {
   #[inline]
   pub fn add_compiled_instruction(&mut self, compiled_instruction: flatbuffers::WIPOffset<CompiledInstruction<'b >>) {
     self.fbb_.push_slot_always::<flatbuffers::WIPOffset<CompiledInstruction>>(CompiledInnerInstruction::VT_COMPILED_INSTRUCTION, compiled_instruction);
@@ -247,7 +247,7 @@ impl<'a: 'b, 'b> CompiledInnerInstructionBuilder<'a, 'b> {
   }
 }
 
-impl core::fmt::Debug for CompiledInnerInstruction<'_> {
+itpl core::fmt::Debug for CompiledInnerInstruction<'_> {
   fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
     let mut ds = f.debug_struct("CompiledInnerInstruction");
       ds.field("compiled_instruction", &self.compiled_instruction());

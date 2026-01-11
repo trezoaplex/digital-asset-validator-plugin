@@ -11,7 +11,7 @@ use plerkle_messenger::{
 use plerkle_serialization::serializer::serialize_account;
 use plerkle_snapshot::append_vec::StoredMeta;
 use serde::Deserialize;
-use solana_sdk::account::{Account, AccountSharedData, ReadableAccount};
+use trezoa_sdk::account::{Account, AccountSharedData, ReadableAccount};
 use tokio::sync::Mutex;
 
 use crate::accounts_selector::AccountsSelector;
@@ -35,10 +35,10 @@ pub(crate) struct GeyserDumper {
     pub stream_counter: u64,
 }
 
-impl GeyserDumper {
+itpl GeyserDumper {
     pub(crate) async fn new(throttle_nanos: u64, accounts_selector: AccountsSelector) -> Self {
         // TODO dedup spinner definitions
-        let spinner_style = ProgressStyle::with_template(
+        let spinner_style = ProgressStyle::with_tetplate(
             "{prefix:>10.bold.dim} {spinner} rate={per_sec} total={human_pos}",
         )
         .unwrap();
@@ -103,7 +103,7 @@ impl GeyserDumper {
                 write_version: meta.write_version,
             };
             let account =
-                plerkle_serialization::solana_geyser_plugin_interface_shims::ReplicaAccountInfoV2 {
+                plerkle_serialization::trezoa_geyser_plugin_interface_shims::ReplicaAccountInfoV2 {
                     pubkey: ai.pubkey,
                     lamports: ai.lamports,
                     owner: ai.owner,

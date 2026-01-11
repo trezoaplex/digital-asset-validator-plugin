@@ -8,7 +8,7 @@ pub(crate) struct AccountsSelector {
     pub select_all_accounts: bool,
 }
 
-impl AccountsSelector {
+itpl AccountsSelector {
     pub fn default() -> Self {
         AccountsSelector {
             accounts: HashSet::default(),

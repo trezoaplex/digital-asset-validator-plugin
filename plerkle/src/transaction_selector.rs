@@ -1,6 +1,6 @@
 /// The transaction selector is responsible for filtering transactions
 /// in the plugin framework.
-use {log::*, solana_sdk::pubkey::Pubkey, std::collections::HashSet};
+use {log::*, trezoa_sdk::pubkey::Pubkey, std::collections::HashSet};
 
 pub(crate) struct TransactionSelector {
     pub mentioned_addresses: HashSet<Vec<u8>>,
@@ -9,7 +9,7 @@ pub(crate) struct TransactionSelector {
 }
 
 #[allow(dead_code)]
-impl TransactionSelector {
+itpl TransactionSelector {
     pub fn default() -> Self {
         Self {
             mentioned_addresses: HashSet::default(),

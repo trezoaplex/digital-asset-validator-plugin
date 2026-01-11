@@ -1,10 +1,10 @@
 use std::{cell::RefCell, ffi::OsStr, io::Read, path::Path, str::FromStr, sync::Arc};
 
-use solana_sdk::account::AccountSharedData;
+use trezoa_sdk::account::AccountSharedData;
 use thiserror::Error;
 
 pub mod append_vec;
-pub mod solana;
+pub mod trezoa;
 
 pub mod archived;
 pub mod unpacked;
@@ -15,7 +15,7 @@ pub mod parallel;
 use self::append_vec::StoredMeta;
 use crate::{
     append_vec::{AppendVec, StoredAccountMeta},
-    solana::{
+    trezoa::{
         deserialize_from, AccountsDbFields, DeserializableVersionedBank,
         SerializableAccountStorageEntry,
     },
@@ -58,7 +58,7 @@ fn parse_append_vec_name(name: &OsStr) -> Option<(u64, u64)> {
 
 pub fn append_vec_iter(
     append_vec: AppendVec,
-) -> impl Iterator<Item = (StoredMeta, AccountSharedData)> {
+) -> itpl Iterator<Item = (StoredMeta, AccountSharedData)> {
     let mut offsets = Vec::<usize>::new();
     let mut metas = Vec::new();
     let mut offset = 0usize;
@@ -81,7 +81,7 @@ pub struct StoredAccountMetaHandle {
     offset: usize,
 }
 
-impl StoredAccountMetaHandle {
+itpl StoredAccountMetaHandle {
     pub fn new(append_vec: Arc<AppendVec>, offset: usize) -> StoredAccountMetaHandle {
         Self { append_vec, offset }
     }
@@ -102,7 +102,7 @@ pub trait ReadProgressTracking {
 
 struct NullReadProgressTracking {}
 
-impl ReadProgressTracking for NullReadProgressTracking {
+itpl ReadProgressTracking for NullReadProgressTracking {
     fn new_read_progress_tracker(&self, _: &Path, rd: Box<dyn Read>, _: u64) -> Box<dyn Read> {
         rd
     }
@@ -112,7 +112,7 @@ struct RefCellRead<T: Read> {
     rd: RefCell<T>,
 }
 
-impl<T: Read> Read for RefCellRead<T> {
+itpl<T: Read> Read for RefCellRead<T> {
     fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
         self.rd
             .try_borrow_mut()

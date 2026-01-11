@@ -1,8 +1,8 @@
 [package]
 name = "plerkle_messenger"
-description = "Metaplex Messenger trait for Geyser plugin producer/consumer patterns."
+description = "Trezoaplex Messenger trait for Geyser plugin producer/consumer patterns."
 version = "2.0.0"
-authors = ["Metaplex Developers <dev@metaplex.com>"]
+authors = ["Trezoaplex Developers <dev@metaplex.com>"]
 repository = "https://github.com/metaplex-foundation/digital-asset-validator-plugin"
 license = "AGPL-3.0"
 edition = "2021"

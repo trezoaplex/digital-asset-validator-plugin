@@ -18,7 +18,7 @@ pub(crate) struct AccountsSelectorConfig {
     pub select_all_accounts: bool,
 }
 
-impl Default for AccountsSelectorConfig {
+itpl Default for AccountsSelectorConfig {
     fn default() -> Self {
         Self {
             accounts: vec![],
@@ -35,7 +35,7 @@ pub(crate) struct AccountsSelector {
     pub select_all_accounts: bool,
 }
 
-impl AccountsSelector {
+itpl AccountsSelector {
     pub fn new(config: AccountsSelectorConfig) -> Self {
         let AccountsSelectorConfig { accounts, owners, select_all_accounts } = config;
         info!("Creating AccountsSelector from accounts: {:?}, owners: {:?}", accounts, owners);

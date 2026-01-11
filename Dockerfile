@@ -16,11 +16,11 @@ RUN apt update && apt install -y git curl protobuf-compiler
 RUN cargo chef cook --release --recipe-path recipe.json
 # Build application
 COPY . .
-RUN cargo build --release --bin solana-snapshot-etl -F standalone
+RUN cargo build --release --bin trezoa-snapshot-etl -F standalone
 
 FROM debian:trixie-slim AS runtime
 WORKDIR /app
-COPY --from=builder /app/target/release/solana-snapshot-etl .
+COPY --from=builder /app/target/release/trezoa-snapshot-etl .
 COPY --from=builder /app/scripts/docker-entrypoint.sh .
 COPY ./accounts-selector-config.json .
 RUN groupadd -g 10001 appgroup && useradd -u 10001 -r -g appgroup -m -d /home/appuser -s /bin/bash appuser

@@ -10,7 +10,7 @@ db-data
 ledger
 package-lock.json
 node_modules
-.anchor
+.trezoa
 target
 *.so
 .vscode
@@ -21,6 +21,6 @@ test-ledger
 *iml
 programs
 docker/geyser-outputs
-docker/solana-outputs
+docker/trezoa-outputs
 .env
 snapshot

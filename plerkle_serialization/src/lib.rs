@@ -29,4 +29,4 @@ pub use transaction_info_generated::*;
 
 // ---- SHIMS
 #[allow(unused_imports)]
-pub mod solana_geyser_plugin_interface_shims;
+pub mod trezoa_geyser_plugin_interface_shims;

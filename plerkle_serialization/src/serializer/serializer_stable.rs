@@ -1,6 +1,6 @@
 use crate::{
     error::PlerkleSerializationError,
-    solana_geyser_plugin_interface_shims::{
+    trezoa_geyser_plugin_interface_shims::{
         ReplicaAccountInfoV2, ReplicaBlockInfoV2, ReplicaTransactionInfoV2, SlotStatus,
     },
     AccountInfo, AccountInfoArgs, BlockInfo, BlockInfoArgs, CompiledInnerInstruction,
@@ -11,11 +11,11 @@ use crate::{
 };
 use chrono::Utc;
 use flatbuffers::{FlatBufferBuilder, WIPOffset};
-use solana_sdk::{
+use trezoa_sdk::{
     message::{SanitizedMessage, VersionedMessage},
     transaction::VersionedTransaction,
 };
-use solana_transaction_status::{
+use trezoa_transaction_status::{
     option_serializer::OptionSerializer, EncodedConfirmedTransactionWithStatusMeta, UiInstruction,
     UiTransactionStatusMeta,
 };

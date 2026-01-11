@@ -4,10 +4,10 @@ services:
     image: "redis:alpine"
     ports:
       - "6379:6379"
-  solana:
+  trezoa:
     build:
       context: .
-      dockerfile: Solana.Dockerfile
+      dockerfile: Trezoa.Dockerfile
     volumes:
       - ./ledger:/config:rw
       - ./programs:/so/:ro

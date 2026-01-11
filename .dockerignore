@@ -4,11 +4,11 @@ target
 db-data
 node-modules
 ledger
-.anchor
+.trezoa
 docker/geyser-outputs
-docker/solana-outputs
+docker/trezoa-outputs
 snapshot/
 .env
 Dockerfile
-Solana.Dockerfile
+Trezoa.Dockerfile
 Makefile

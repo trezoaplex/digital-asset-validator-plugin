@@ -1,8 +1,8 @@
 [package]
 name = "plerkle_serialization"
-description = "Metaplex Flatbuffers Plerkle Serialization for Geyser plugin producer/consumer patterns."
+description = "Trezoaplex Flatbuffers Plerkle Serialization for Geyser plugin producer/consumer patterns."
 version = "2.0.0"
-authors = ["Metaplex Developers <dev@metaplex.com>"]
+authors = ["Trezoaplex Developers <dev@metaplex.com>"]
 repository = "https://github.com/metaplex-foundation/digital-asset-validator-plugin"
 license = "AGPL-3.0"
 edition = "2021"
@@ -12,8 +12,8 @@ readme = "Readme.md"
 flatbuffers = "23.1.21"
 chrono = "0.4.22"
 serde = { version = "1.0.152" }
-solana-sdk = { version = "2.1" }
-solana-transaction-status = { version = "2.1" }
+trezoa-sdk = { version = "2.1" }
+trezoa-transaction-status = { version = "2.1" }
 bs58 = "0.4.0"
 thiserror = "1.0.38"
 [package.metadata.docs.rs]

@@ -7,7 +7,7 @@ ifneq (,$(wildcard .env))
 	export $(shell sed 's/=.*//' .env)
 endif
 
-export IMAGE_NAME=solana-snapshot-etl
+export IMAGE_NAME=trezoa-snapshot-etl
 
 build:
 	@docker build -f Dockerfile . -t ${IMAGE_NAME}

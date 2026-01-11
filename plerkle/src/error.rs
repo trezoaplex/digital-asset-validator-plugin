@@ -16,7 +16,7 @@ pub enum PlerkleError {
     #[error("Error preparing data store schema. Error message: ({msg})")]
     ConfigurationError { msg: String },
 
-    #[error("Malformed Anchor Event")]
+    #[error("Malformed Trezoa Event")]
     EventError {},
 
     #[error("Unable to Send Event to Stream ({msg})")]
@@ -26,8 +26,8 @@ pub enum PlerkleError {
     SlotsSeenLockError { msg: String },
 }
 
-// Implement the From trait for the PlerkleError to convert it into GeyserPluginError
-impl From<PlerkleError> for GeyserPluginError {
+// Itplement the From trait for the PlerkleError to convert it into GeyserPluginError
+itpl From<PlerkleError> for GeyserPluginError {
     fn from(err: PlerkleError) -> Self {
         GeyserPluginError::Custom(Box::new(err))
     }

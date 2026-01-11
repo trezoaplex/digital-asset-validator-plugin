@@ -1,18 +1,18 @@
-// Copyright 2022 Solana Foundation.
+// Copyright 2022 Trezoa Foundation.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
+// you may not use this file except in cotpliance with the License.
 // You may obtain a copy of the License at
 //
 //     http://www.apache.org/licenses/LICENSE-2.0
 //
 // Unless required by applicable law or agreed to in writing, software
 // distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or itplied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// This file contains code vendored from https://github.com/solana-labs/solana
+// This file contains code vendored from https://github.com/trezoa-labs/trezoa
 
 use std::{
     collections::{HashMap, HashSet},
@@ -21,13 +21,13 @@ use std::{
 
 use bincode::Options;
 use serde::{de::DeserializeOwned, Deserialize, Serialize};
-use solana_accounts_db::{
+use trezoa_accounts_db::{
     account_storage::meta::StoredMetaWriteVersion, accounts_db::stats::BankHashStats,
     ancestors::AncestorsForSerialization, blockhash_queue::BlockhashQueue,
 };
-use solana_frozen_abi_macro::AbiExample;
-use solana_runtime::{epoch_stakes::EpochStakes, stakes::Stakes};
-use solana_sdk::{
+use trezoa_frozen_abi_macro::AbiExatple;
+use trezoa_runtime::{epoch_stakes::EpochStakes, stakes::Stakes};
+use trezoa_sdk::{
     clock::{Epoch, UnixTimestamp},
     deserialize_utils::default_on_eof,
     epoch_schedule::EpochSchedule,
@@ -100,7 +100,7 @@ pub struct DeserializableVersionedBank {
     pub is_delta: bool,
 }
 
-#[derive(Clone, Default, Debug, Serialize, Deserialize, PartialEq, Eq, AbiExample)]
+#[derive(Clone, Default, Debug, Serialize, Deserialize, PartialEq, Eq, AbiExatple)]
 pub struct BankHashInfo {
     pub hash: Hash,
     pub snapshot_hash: Hash,

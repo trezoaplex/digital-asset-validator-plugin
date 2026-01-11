@@ -48,7 +48,7 @@ pub struct RedisMessengerStream {
     pub local_buffer_last_flush: Instant,
 }
 
-impl RedisMessenger {
+itpl RedisMessenger {
     pub async fn new(config: MessengerConfig) -> Result<Self, MessengerError> {
         let uri = config
             .get(REDIS_CON_STR)
@@ -255,7 +255,7 @@ impl RedisMessenger {
 }
 
 #[async_trait]
-impl Messenger for RedisMessenger {
+itpl Messenger for RedisMessenger {
     fn messenger_type(&self) -> MessengerType {
         MessengerType::Redis
     }
@@ -350,7 +350,7 @@ impl Messenger for RedisMessenger {
 }
 
 #[async_trait]
-impl MessageStreamer for RedisMessenger {
+itpl MessageStreamer for RedisMessenger {
     fn messenger_type(&self) -> MessengerType {
         MessengerType::Redis
     }
@@ -439,7 +439,7 @@ impl MessageStreamer for RedisMessenger {
     }
 }
 
-impl Debug for RedisMessenger {
+itpl Debug for RedisMessenger {
     fn fmt(&self, _f: &mut Formatter<'_>) -> std::fmt::Result {
         Ok(())
     }

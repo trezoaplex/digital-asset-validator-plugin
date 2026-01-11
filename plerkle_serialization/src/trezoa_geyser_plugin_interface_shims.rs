@@ -1,5 +1,5 @@
-use solana_sdk::{clock::UnixTimestamp, signature::Signature, transaction::SanitizedTransaction};
-use solana_transaction_status::TransactionStatusMeta;
+use trezoa_sdk::{clock::UnixTimestamp, signature::Signature, transaction::SanitizedTransaction};
+use trezoa_transaction_status::TransactionStatusMeta;
 #[derive(Debug, Clone, PartialEq, Eq)]
 /// Information about an account being updated
 /// (extended with transaction signature doing this update)
@@ -23,7 +23,7 @@ pub struct ReplicaAccountInfoV2<'a> {
     pub data: &'a [u8],
 
     /// A global monotonically increasing atomic number, which can be used
-    /// to tell the order of the account update. For example, when an
+    /// to tell the order of the account update. For exatple, when an
     /// account is updated in the same slot multiple times, the update
     /// with higher write_version should supersede the one with lower
     /// write_version.
@@ -38,7 +38,7 @@ pub struct ReplicaTransactionInfoV2<'a> {
     /// The first signature of the transaction, used for identifying the transaction.
     pub signature: &'a Signature,
 
-    /// Indicates if the transaction is a simple vote transaction.
+    /// Indicates if the transaction is a sitple vote transaction.
     pub is_vote: bool,
 
     /// The sanitized transaction.
@@ -76,7 +76,7 @@ pub enum SlotStatus {
     Confirmed,
 }
 
-impl SlotStatus {
+itpl SlotStatus {
     pub fn as_str(&self) -> &'static str {
         match self {
             SlotStatus::Confirmed => "confirmed",
