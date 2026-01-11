@@ -26,7 +26,7 @@ It is built on the following principles.
 
 ## Developing
 
-If you are building the Trezoaplex RPC API infrastructure please follow the instructions in [Trezoaplex RPC API infrastructure](https://github.com/metaplex-foundation/digital-asset-rpc-infrastructure).
+If you are building the Trezoaplex RPC API infrastructure please follow the instructions in [Trezoaplex RPC API infrastructure](https://github.com/trezoaplex-foundation/digital-asset-rpc-infrastructure).
 
 If you are using this plugin for your bespoke use case then the build steps are below.
 
