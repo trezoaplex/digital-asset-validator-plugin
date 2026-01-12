@@ -2,7 +2,7 @@
 name = "plerkle"
 description = "Geyser plugin with dynamic config reloading, message bus agnostic abstractions and a whole lot of fun."
 version = "1.12.0"
-authors = ["Trezoaplex Developers <dev@metaplex.com>"]
+authors = ["Trezoaplex Developers"]
 repository = "https://github.com/trezoaplex-foundation/digital-asset-validator-plugin"
 license = "AGPL-3.0"
 edition = "2021"
