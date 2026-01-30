@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// This file contains code vendored from https://github.com/trezoa-labs/trezoa
+// This file contains code vendored from https://github.com/trezoa-team/trezoa
 
 use std::{
     collections::{HashMap, HashSet},
